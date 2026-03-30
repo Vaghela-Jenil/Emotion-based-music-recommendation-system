@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Emotion-Based Music Recommender</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <h1>Live Webcam Preview</h1>
+  <img src="{{ url_for('video') }}" width="640" height="480" />
+
+  <form method="POST">
+    <button type="submit">Detect Emotion</button>
+  </form>
+
+  {% if emotion %}
+  <h2>Detected Emotion: {{ emotion }}</h2>
+  {% endif %}
+
+  {% if videos %}
+  <h3>Recommended Music:</h3>
+  <ul>
+    {% for video in videos %}
+    <li>
+      <a href="{{ video.link }}" target="_blank">
+        <img src="{{ video.thumbnail }}" width="120" /><br>
+        {{ video.title }}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</body>
+
+</html>
